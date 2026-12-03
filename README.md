@@ -2,8 +2,8 @@
 
 A board that shows the tasks an AI coding agent is working on. The agent changes the board
 through an MCP server hosted by the backend; the web UI only reads it. At this stage the
-backend stores tasks in SQLite and serves them read-only at `GET /api/tasks`; the frontend
-is still a placeholder.
+backend stores tasks in SQLite, accepts changes through the MCP server at `/mcp` and serves
+them read-only at `GET /api/tasks`; the frontend is still a placeholder.
 
 ## Layout
 
@@ -51,6 +51,26 @@ The tasks on the board, as JSON (an empty board answers `[]`):
 curl http://127.0.0.1:5080/api/tasks
 curl http://localhost:3000/api/tasks
 ```
+
+## MCP server
+
+The backend hosts an MCP server (streamable HTTP, stateless) at `http://127.0.0.1:5080/mcp`.
+It is the only way to change the board.
+
+| Tool | Arguments | Result |
+|---|---|---|
+| `create_task` | `request: { key, title, description, phase?, route? }` | the new task, status `ToDo` |
+| `update_task` | `request: { key, status?, title?, description?, phase?, route?, specGate?, planGate?, blocked?, blockedReason?, nextStep?, branch? }` | the updated task |
+| `delete_task` | `key` | the task, soft-deleted (`deletedAt` set); the key can be reused |
+| `get_task` | `key` | the active task |
+| `list_tasks` | `status?` | the active tasks ordered by id |
+
+In `update_task` an omitted field stays as it is, an empty string clears an optional text
+field, and `blocked: false` also clears `blockedReason`. Keys follow `ATB-<number>` by
+convention. A failed call returns a tool error whose text starts with a stable code:
+`NOT_FOUND`, `KEY_CONFLICT` or `VALIDATION`, followed by `: <message>`.
+
+The endpoint has no authentication and listens on the loopback address only.
 
 The database lives in `backend/AgentTaskBoard.Api/data/board.db` (connection string
 `ConnectionStrings:Board` in `appsettings.json`) and survives restarts. To reset the board,
