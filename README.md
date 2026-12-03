@@ -2,13 +2,15 @@
 
 A board that shows the tasks an AI coding agent is working on. The agent changes the board
 through an MCP server hosted by the backend; the web UI only reads it. At this stage the
-repository holds the scaffold: a backend with a health endpoint and a placeholder frontend.
+backend stores tasks in SQLite and serves them read-only at `GET /api/tasks`; the frontend
+is still a placeholder.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `backend/` | ASP.NET Core minimal API on .NET 10 (`AgentTaskBoard.slnx`: `AgentTaskBoard.Api`, `AgentTaskBoard.Api.Tests`) |
+| `backend/AgentTaskBoard.Api/data/board.db` | SQLite database, created on the first start (not in git) |
 | `frontend/` | Next.js (App Router, TypeScript); proxies `/api/*` to the backend |
 
 ## Prerequisites
@@ -42,6 +44,17 @@ curl http://localhost:3000/api/health
 ```
 
 Both answer `200 Healthy`.
+
+The tasks on the board, as JSON (an empty board answers `[]`):
+
+```bash
+curl http://127.0.0.1:5080/api/tasks
+curl http://localhost:3000/api/tasks
+```
+
+The database lives in `backend/AgentTaskBoard.Api/data/board.db` (connection string
+`ConnectionStrings:Board` in `appsettings.json`) and survives restarts. To reset the board,
+stop the backend and delete that file; the next start creates an empty one.
 
 ## Checks
 
