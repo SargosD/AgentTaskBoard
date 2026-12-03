@@ -1,6 +1,6 @@
 using AgentTaskBoard.Api.Domain;
 
-namespace AgentTaskBoard.Api.Services;
+namespace AgentTaskBoard.Api.Application.Responses;
 
 public record TaskItemResponse(
     int Id,
@@ -16,4 +16,6 @@ public record TaskItemResponse(
     string? BlockedReason,
     string? NextStep,
     string? Branch,
-    DateTime UpdatedAt);
+    DateTime UpdatedAt,
+    DateTime CreatedAt,
+    DateTime? DeletedAt);

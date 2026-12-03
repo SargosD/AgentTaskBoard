@@ -1,6 +1,6 @@
 using AgentTaskBoard.Api.Domain;
 
-namespace AgentTaskBoard.Api.Services;
+namespace AgentTaskBoard.Api.Application.Responses;
 
 public static class TaskItemMappingExtensions
 {
@@ -18,5 +18,7 @@ public static class TaskItemMappingExtensions
         item.BlockedReason,
         item.NextStep,
         item.Branch,
-        DateTime.SpecifyKind(item.UpdatedAt, DateTimeKind.Utc));
+        DateTime.SpecifyKind(item.UpdatedAt, DateTimeKind.Utc),
+        DateTime.SpecifyKind(item.CreatedAt, DateTimeKind.Utc),
+        item.DeletedAt is { } deletedAt ? DateTime.SpecifyKind(deletedAt, DateTimeKind.Utc) : null);
 }

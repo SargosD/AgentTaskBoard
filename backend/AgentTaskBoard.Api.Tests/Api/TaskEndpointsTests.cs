@@ -61,7 +61,7 @@ public class TaskEndpointsTests : IDisposable
         var first = tasks[0];
         Assert.Equal(
             ["id", "key", "title", "description", "status", "phase", "route", "specGate", "planGate",
-             "blocked", "blockedReason", "nextStep", "branch", "updatedAt"],
+             "blocked", "blockedReason", "nextStep", "branch", "updatedAt", "createdAt", "deletedAt"],
             first.EnumerateObject().Select(p => p.Name));
         Assert.Equal("ATB-3", first.GetProperty("key").GetString());
         Assert.Equal("Storage + read API", first.GetProperty("title").GetString());
@@ -76,6 +76,8 @@ public class TaskEndpointsTests : IDisposable
         Assert.Equal("run gates", first.GetProperty("nextStep").GetString());
         Assert.Equal("feature/ATB-3-storage-read-api", first.GetProperty("branch").GetString());
         Assert.Equal("2026-12-03T15:04:05Z", first.GetProperty("updatedAt").GetString());
+        Assert.Equal("2026-12-03T10:00:00Z", first.GetProperty("createdAt").GetString());
+        Assert.Equal(JsonValueKind.Null, first.GetProperty("deletedAt").ValueKind);
 
         var second = tasks[1];
         Assert.True(first.GetProperty("id").GetInt32() < second.GetProperty("id").GetInt32());
