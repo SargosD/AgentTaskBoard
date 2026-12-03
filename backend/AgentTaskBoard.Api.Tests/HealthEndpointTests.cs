@@ -1,14 +1,15 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace AgentTaskBoard.Api.Tests;
 
-public class HealthEndpointTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+public class HealthEndpointTests : IDisposable
 {
+    private readonly BoardApiFactory _factory = new();
+
     [Fact]
     public async Task GetHealth_AppRunning_ReturnsHealthyText()
     {
-        var client = factory.CreateClient();
+        var client = _factory.CreateClient();
 
         var response = await client.GetAsync("/api/health");
 
@@ -16,4 +17,6 @@ public class HealthEndpointTests(WebApplicationFactory<Program> factory) : IClas
         Assert.Equal("text/plain", response.Content.Headers.ContentType?.MediaType);
         Assert.Equal("Healthy", await response.Content.ReadAsStringAsync());
     }
+
+    public void Dispose() => _factory.Dispose();
 }
