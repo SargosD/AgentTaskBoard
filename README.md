@@ -12,11 +12,36 @@ at `GET /api/tasks`; the frontend shows them as a board.
 | `backend/` | ASP.NET Core minimal API on .NET 10 (`AgentTaskBoard.slnx`: `AgentTaskBoard.Api`, `AgentTaskBoard.Api.Tests`) |
 | `backend/AgentTaskBoard.Api/data/board.db` | SQLite database, created on the first start (not in git) |
 | `frontend/` | Next.js (App Router, TypeScript, Tailwind CSS); the board page, proxies `/api/*` to the backend |
+| `docker-compose.yml`, `backend/Dockerfile`, `frontend/Dockerfile` | both halves as containers, see [Run with Docker](#run-with-docker) |
 
 ## Prerequisites
 
 - .NET SDK 10.0.404
 - Node.js 24 with npm
+- Or only Docker with Compose, for [Run with Docker](#run-with-docker)
+
+## Run with Docker
+
+Both halves in containers, from the repository root:
+
+```bash
+docker compose up --build -d
+```
+
+The board is on `http://localhost:3000`, the backend and its MCP server on
+`http://127.0.0.1:5080` (`/api/health`, `/api/tasks`, `/mcp`). Both ports are published on
+127.0.0.1 only. The backend waits for its own health check before the frontend starts.
+
+```bash
+docker compose ps        # both services running, backend healthy
+docker compose logs -f   # follow the logs
+docker compose down      # stop; the tasks stay in the board-data volume
+docker compose down -v   # stop and delete the volume (empty board on the next start)
+```
+
+The database lives in the `board-data` volume, not in `backend/AgentTaskBoard.Api/data/`, so the
+Docker board and the board of `dotnet run` are two separate databases. The frontend image has
+the backend address `http://backend:5080` built in; rebuild it (`--build`) after changing it.
 
 ## Run
 
@@ -79,11 +104,13 @@ field, and `blocked: false` also clears `blockedReason`. Keys follow `ATB-<numbe
 convention. A failed call returns a tool error whose text starts with a stable code:
 `NOT_FOUND`, `KEY_CONFLICT` or `VALIDATION`, followed by `: <message>`.
 
-The endpoint has no authentication and listens on the loopback address only.
+The endpoint has no authentication and listens on the loopback address only (in Docker the
+container listens on all its interfaces, and Compose publishes the port on 127.0.0.1 only).
 
 The database lives in `backend/AgentTaskBoard.Api/data/board.db` (connection string
 `ConnectionStrings:Board` in `appsettings.json`) and survives restarts. To reset the board,
-stop the backend and delete that file; the next start creates an empty one.
+stop the backend and delete that file; the next start creates an empty one. With Docker it is
+the `board-data` volume instead (`docker compose down -v`).
 
 ## Checks
 
