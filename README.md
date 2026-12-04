@@ -1,4 +1,6 @@
 # Agent Task Board
+<img width="1918" height="905" alt="Screenshot 2026-12-04 144652" src="https://github.com/user-attachments/assets/d8c8174d-143a-4fed-8fe5-cacf9e508e06" />
+<img width="1914" height="904" alt="Screenshot 2026-12-04 115338" src="https://github.com/user-attachments/assets/6a492ffd-3394-44d6-bf13-7d4ca375e590" />
 
 ## What it is
 
