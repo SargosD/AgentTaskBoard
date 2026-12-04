@@ -31,6 +31,17 @@ describe("TaskCard", () => {
     expect(card).not.toHaveTextContent("In Progress");
   });
 
+  test("shows when a deleted task was deleted and its last status", () => {
+    const deletedAt = new Date(2026, 11, 4, 11, 5, 0).toISOString();
+
+    render(<TaskCard task={buildTask()} deletedAt={deletedAt} today={sameDay} />);
+
+    const card = screen.getByRole("article", { name: "ATB-5" });
+    expect(screen.getByText("Deleted 11:05:00")).toBeInTheDocument();
+    expect(card).toHaveTextContent("In Progress");
+    expect(card).not.toHaveTextContent("Updated");
+  });
+
   test("shows the gates as icons with their state", () => {
     render(<TaskCard task={buildTask()} today={sameDay} />);
 
