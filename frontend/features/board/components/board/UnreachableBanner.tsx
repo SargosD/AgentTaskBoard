@@ -1,4 +1,4 @@
-import { formatClock } from "../lib/formatTime";
+import { formatClock } from "../../lib/formatTime";
 
 export function UnreachableBanner({ since }: Readonly<{ since: Date }>) {
   return (

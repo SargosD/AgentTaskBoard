@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { fetchTasks } from "../api/fetchTasks";
+import { fetchTasks } from "../api/boardApi";
 import { boardKeys } from "../queryKeys";
 
 const POLL_INTERVAL_MS = 2000;

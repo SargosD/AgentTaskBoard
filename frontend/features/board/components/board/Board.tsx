@@ -1,7 +1,7 @@
 "use client";
 
-import { useBoardTasks } from "../hooks/useBoardTasks";
-import { TASK_STATUSES } from "../types/task";
+import { useBoardTasks } from "../../hooks/useBoardTasks";
+import { TASK_STATUSES } from "../../types/task";
 import { BoardColumn } from "./BoardColumn";
 import { UnreachableBanner } from "./UnreachableBanner";
 

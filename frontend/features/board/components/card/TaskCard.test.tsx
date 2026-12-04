@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { buildTask } from "../testTask";
+import { buildTask } from "../../testing/buildTask";
 import { TaskCard } from "./TaskCard";
 
 const sameDay = new Date(2026, 11, 4, 12, 0, 0);

@@ -1,6 +1,6 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { useEffect, useId, useRef, type MouseEvent, type SyntheticEvent } from "react";
-import { useTaskHistory } from "../hooks/useTaskHistory";
+import { useTaskHistory } from "../../hooks/useTaskHistory";
 import { HistoryList } from "./HistoryList";
 
 export function HistoryPanel({ onClose }: Readonly<{ onClose: () => void }>) {

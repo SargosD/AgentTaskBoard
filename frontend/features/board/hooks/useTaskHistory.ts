@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchHistoryPage } from "../api/fetchHistoryPage";
+import { fetchHistoryPage } from "../api/boardApi";
 import { boardKeys } from "../queryKeys";
 import type { HistoryItem } from "../types/history";
 
