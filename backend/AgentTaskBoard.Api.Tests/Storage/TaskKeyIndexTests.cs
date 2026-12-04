@@ -1,12 +1,10 @@
-using AgentTaskBoard.Api.Domain;
 using Microsoft.EntityFrameworkCore;
+using static AgentTaskBoard.Api.Tests.TestTasks;
 
 namespace AgentTaskBoard.Api.Tests.Storage;
 
 public class TaskKeyIndexTests : IDisposable
 {
-    private static readonly DateTime Now = new(2026, 12, 3, 10, 0, 0, DateTimeKind.Utc);
-
     private readonly BoardApiFactory _factory = new();
 
     [Fact]
@@ -21,20 +19,11 @@ public class TaskKeyIndexTests : IDisposable
     public async Task SaveChanges_ActiveTaskWithKeyOfSoftDeletedTask_IsSaved()
     {
         var deleted = NewTask("ATB-7");
-        deleted.DeletedAt = Now;
+        deleted.DeletedAt = Created;
         await _factory.SeedAsync(deleted);
 
         await _factory.SeedAsync(NewTask("ATB-7"));
     }
-
-    private static TaskItem NewTask(string key) => new()
-    {
-        Key = key,
-        Title = "Title",
-        Description = "Description",
-        CreatedAt = Now,
-        UpdatedAt = Now
-    };
 
     public void Dispose() => _factory.Dispose();
 }

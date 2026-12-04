@@ -149,7 +149,7 @@ public class TaskService(
         Enum.GetNames<TaskItemStatus>().Contains(status, StringComparer.OrdinalIgnoreCase)
             ? Enum.Parse<TaskItemStatus>(status, ignoreCase: true)
             : throw new ValidationException(
-                [new ValidationFailure(nameof(status), $"status must be one of ToDo, InProgress, Done, got '{status}'")]);
+                [new ValidationFailure(nameof(status), $"status must be one of {string.Join(", ", Enum.GetNames<TaskItemStatus>())}, got '{status}'")]);
 
     private static string? Patch(string? requested, string? current) =>
         requested is null ? current : string.IsNullOrWhiteSpace(requested) ? null : requested;

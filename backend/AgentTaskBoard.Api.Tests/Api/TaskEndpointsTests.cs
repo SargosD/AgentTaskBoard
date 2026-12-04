@@ -1,12 +1,12 @@
 using System.Net;
 using System.Text.Json;
 using AgentTaskBoard.Api.Domain;
+using static AgentTaskBoard.Api.Tests.TestTasks;
 
 namespace AgentTaskBoard.Api.Tests.Api;
 
 public class TaskEndpointsTests : IDisposable
 {
-    private static readonly DateTime Created = new(2026, 12, 3, 10, 0, 0, DateTimeKind.Utc);
     private static readonly DateTime Updated = new(2026, 12, 3, 15, 4, 5, DateTimeKind.Utc);
 
     private readonly BoardApiFactory _factory = new();
