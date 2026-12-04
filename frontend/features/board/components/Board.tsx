@@ -10,12 +10,12 @@ export function Board() {
   const today = new Date(dataUpdatedAt);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 md:min-h-0 md:flex-1">
       {unreachableSince && <UnreachableBanner since={unreachableSince} />}
       {isLoading ? (
         <p className="text-gray-600">Loading board...</p>
       ) : (
-        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-4 md:min-h-0 md:flex-1 md:grid-cols-3 md:grid-rows-1 md:items-stretch">
           {TASK_STATUSES.map((status) => (
             <BoardColumn
               key={status}

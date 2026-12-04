@@ -13,18 +13,20 @@ export function BoardColumn({ status, tasks, today }: BoardColumnProps) {
   return (
     <section
       aria-label={label}
-      className="flex flex-col gap-3 rounded-lg bg-gray-100 p-3"
+      className="flex flex-col rounded-lg bg-gray-100 md:min-h-0"
     >
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-700">
+      <h2 className="shrink-0 px-3 pt-3 text-sm font-semibold uppercase tracking-wide text-gray-700">
         {label} ({tasks.length})
       </h2>
-      {tasks.length === 0 ? (
-        <p className="text-sm text-gray-500">No tasks</p>
-      ) : (
-        tasks.map((task) => (
-          <TaskCard key={task.id} task={task} today={today} />
-        ))
-      )}
+      <div className="flex flex-col gap-3 p-3 md:min-h-0 md:flex-1 md:overflow-y-auto">
+        {tasks.length === 0 ? (
+          <p className="text-sm text-gray-500">No tasks</p>
+        ) : (
+          tasks.map((task) => (
+            <TaskCard key={task.id} task={task} today={today} />
+          ))
+        )}
+      </div>
     </section>
   );
 }
