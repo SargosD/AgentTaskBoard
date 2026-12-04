@@ -1,9 +1,9 @@
 # Agent Task Board
 
 A board that shows the tasks an AI coding agent is working on. The agent changes the board
-through an MCP server hosted by the backend; the web UI only reads it. At this stage the
-backend stores tasks in SQLite, accepts changes through the MCP server at `/mcp` and serves
-them read-only at `GET /api/tasks`; the frontend is still a placeholder.
+through an MCP server hosted by the backend; the web UI only reads it. The backend stores
+tasks in SQLite, accepts changes through the MCP server at `/mcp` and serves them read-only
+at `GET /api/tasks`; the frontend shows them as a board.
 
 ## Layout
 
@@ -11,7 +11,7 @@ them read-only at `GET /api/tasks`; the frontend is still a placeholder.
 |---|---|
 | `backend/` | ASP.NET Core minimal API on .NET 10 (`AgentTaskBoard.slnx`: `AgentTaskBoard.Api`, `AgentTaskBoard.Api.Tests`) |
 | `backend/AgentTaskBoard.Api/data/board.db` | SQLite database, created on the first start (not in git) |
-| `frontend/` | Next.js (App Router, TypeScript); proxies `/api/*` to the backend |
+| `frontend/` | Next.js (App Router, TypeScript, Tailwind CSS); the board page, proxies `/api/*` to the backend |
 
 ## Prerequisites
 
@@ -51,6 +51,15 @@ The tasks on the board, as JSON (an empty board answers `[]`):
 curl http://127.0.0.1:5080/api/tasks
 curl http://localhost:3000/api/tasks
 ```
+
+## Board
+
+`http://localhost:3000` shows three columns, To Do, In Progress and Done, with one card per
+active task: key, title, description, status and phase, spec and plan gates, a Blocked badge
+with its reason, the next step and the last update time. The page reads `/api/tasks` every
+2 seconds; nothing on it changes the board. While the backend cannot be reached (or answers
+with something that is not a task list), a red banner shows "Board API unreachable since
+HH:mm:ss" and the last cards stay on screen; it disappears with the next good answer.
 
 ## MCP server
 
