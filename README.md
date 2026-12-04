@@ -61,10 +61,3 @@ cd frontend && npm install && npm run dev               # http://localhost:3000
 ```
 
 The local database is separate from the Docker volume. Delete `board.db` to reset it.
-
-## Checks
-
-```bash
-cd backend && dotnet build && dotnet test
-cd frontend && npm run lint && npx tsc --noEmit && npx vitest run && npm run build
-```
