@@ -16,6 +16,8 @@ public class TaskService(
     IValidator<UpdateTaskRequest> updateValidator)
 {
     private const int SqliteConstraintViolation = 19;
+    private const int DefaultHistoryLimit = 20;
+    private const int MaxHistoryLimit = 100;
 
     public async Task<IReadOnlyList<TaskItemResponse>> ListAsync(string? status, CancellationToken cancellationToken)
     {
@@ -31,6 +33,26 @@ public class TaskService(
             .OrderBy(t => t.Id)
             .Select(t => t.ToResponse())
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<TaskHistoryPageResponse> ListHistoryAsync(TaskHistoryRequest request, CancellationToken cancellationToken)
+    {
+        var deleted = db.Tasks.AsNoTracking().Where(t => t.DeletedAt != null);
+        var limit = Math.Clamp(request.Limit ?? DefaultHistoryLimit, 1, MaxHistoryLimit);
+        var offset = Math.Max(request.Offset ?? 0, 0);
+
+        var items = await deleted
+            .OrderByDescending(t => t.DeletedAt)
+            .ThenByDescending(t => t.Id)
+            .Skip(offset)
+            .Take(limit + 1)
+            .Select(t => t.ToResponse())
+            .ToListAsync(cancellationToken);
+        var totalCount = await deleted.CountAsync(cancellationToken);
+
+        return items.Count > limit
+            ? new TaskHistoryPageResponse(items[..limit], offset + limit, totalCount)
+            : new TaskHistoryPageResponse(items, null, totalCount);
     }
 
     public async Task<TaskItemResponse> GetAsync(string key, CancellationToken cancellationToken)
