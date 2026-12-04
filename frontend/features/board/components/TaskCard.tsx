@@ -1,11 +1,12 @@
-import { formatUpdated } from "../lib/formatTime";
-import type { TaskItem } from "../types/task";
+import { formatTimestamp } from "../lib/formatTime";
+import { STATUS_LABELS, type TaskItem } from "../types/task";
 import { DescriptionText } from "./DescriptionText";
 import { StatusIcon, type StatusIconProps } from "./StatusIcon";
 
 type TaskCardProps = Readonly<{
   task: TaskItem;
   today: Date;
+  deletedAt?: string;
 }>;
 
 function gateIcon(gate: string, value: string | null): StatusIconProps | null {
@@ -19,7 +20,7 @@ function gateIcon(gate: string, value: string | null): StatusIconProps | null {
   }
 }
 
-export function TaskCard({ task, today }: TaskCardProps) {
+export function TaskCard({ task, today, deletedAt }: TaskCardProps) {
   const specIcon = gateIcon("Spec", task.specGate);
   const planIcon = gateIcon("Plan", task.planGate);
   const blockedLabel = task.blockedReason
@@ -59,13 +60,22 @@ export function TaskCard({ task, today }: TaskCardProps) {
       )}
       <div className="flex items-center justify-between gap-2 py-2 text-xs">
         <span className="text-gray-500">
-          Updated {formatUpdated(task.updatedAt, today)}
+          {deletedAt
+            ? `Deleted ${formatTimestamp(deletedAt, today)}`
+            : `Updated ${formatTimestamp(task.updatedAt, today)}`}
         </span>
-        {task.phase && (
-          <span className="rounded bg-gray-100 px-1.5 py-0.5 text-gray-600">
-            {task.phase}
-          </span>
-        )}
+        <div className="flex items-center gap-1.5">
+          {deletedAt && (
+            <span className="rounded bg-gray-200 px-1.5 py-0.5 font-medium text-gray-700">
+              {STATUS_LABELS[task.status]}
+            </span>
+          )}
+          {task.phase && (
+            <span className="rounded bg-gray-100 px-1.5 py-0.5 text-gray-600">
+              {task.phase}
+            </span>
+          )}
+        </div>
       </div>
     </article>
   );

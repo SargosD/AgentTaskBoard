@@ -10,7 +10,7 @@ export function formatClock(date: Date): string {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
-export function formatUpdated(iso: string, today: Date): string {
+export function formatTimestamp(iso: string, today: Date): string {
   const date = new Date(iso);
   const day = formatDay(date);
 
