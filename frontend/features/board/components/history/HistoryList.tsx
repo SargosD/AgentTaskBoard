@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import type { TaskHistory } from "../hooks/useTaskHistory";
-import { ACTION_CLASS, RetryNotice } from "./RetryNotice";
-import { TaskCard } from "./TaskCard";
+import type { TaskHistory } from "../../hooks/useTaskHistory";
+import { TaskCard } from "../card/TaskCard";
+import { RetryNotice } from "./RetryNotice";
 
 export function HistoryList({ history }: Readonly<{ history: TaskHistory }>) {
   const loadMoreRef = useRef<HTMLButtonElement>(null);
@@ -48,7 +48,7 @@ export function HistoryList({ history }: Readonly<{ history: TaskHistory }>) {
           <button
             ref={loadMoreRef}
             type="button"
-            className={ACTION_CLASS}
+            className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             disabled={isFetchingNextPage}
             onClick={() => void fetchNextPage()}
           >

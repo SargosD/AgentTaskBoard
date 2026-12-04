@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { isTaskList } from "./isTaskList";
+import { taskListSchema } from "./task";
 
 const contractExample = {
   id: 1,
@@ -24,13 +24,13 @@ function without(field: keyof typeof contractExample) {
   return copy;
 }
 
-describe("isTaskList", () => {
+describe("taskListSchema", () => {
   test("accepts the contract example", () => {
-    expect(isTaskList([contractExample])).toBe(true);
+    expect(taskListSchema.safeParse([contractExample]).success).toBe(true);
   });
 
   test("accepts an empty board", () => {
-    expect(isTaskList([])).toBe(true);
+    expect(taskListSchema.safeParse([]).success).toBe(true);
   });
 
   test("accepts fields the contract does not name", () => {
@@ -40,7 +40,7 @@ describe("isTaskList", () => {
       deletedAt: null,
     };
 
-    expect(isTaskList([item])).toBe(true);
+    expect(taskListSchema.safeParse([item]).success).toBe(true);
   });
 
   test("accepts null in every optional text field", () => {
@@ -54,7 +54,7 @@ describe("isTaskList", () => {
       branch: null,
     };
 
-    expect(isTaskList([item])).toBe(true);
+    expect(taskListSchema.safeParse([item]).success).toBe(true);
   });
 
   test.each([
@@ -72,6 +72,6 @@ describe("isTaskList", () => {
     ["an unparseable updatedAt", [{ ...contractExample, updatedAt: "yesterday" }]],
     ["one bad item among good ones", [contractExample, without("key")]],
   ])("rejects %s", (_, value) => {
-    expect(isTaskList(value)).toBe(false);
+    expect(taskListSchema.safeParse(value).success).toBe(false);
   });
 });

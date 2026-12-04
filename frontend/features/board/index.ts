@@ -1,2 +1,2 @@
-export { Board } from "./components/Board";
-export { History } from "./components/History";
+export { Board } from "./components/board/Board";
+export { History } from "./components/history/History";

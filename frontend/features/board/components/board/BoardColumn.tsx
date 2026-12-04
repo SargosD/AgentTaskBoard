@@ -1,5 +1,5 @@
-import { STATUS_LABELS, type TaskItem, type TaskItemStatus } from "../types/task";
-import { TaskCard } from "./TaskCard";
+import { STATUS_LABELS, type TaskItem, type TaskItemStatus } from "../../types/task";
+import { TaskCard } from "../card/TaskCard";
 
 type BoardColumnProps = Readonly<{
   status: TaskItemStatus;

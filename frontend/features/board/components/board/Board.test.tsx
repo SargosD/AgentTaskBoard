@@ -1,8 +1,8 @@
 import { act, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { QueryProvider } from "../../../shared/providers/QueryProvider";
-import type { TaskItem } from "../types/task";
-import { buildTask } from "../testTask";
+import { QueryProvider } from "../../../../shared/providers/QueryProvider";
+import type { TaskItem } from "../../types/task";
+import { buildTask } from "../../testing/buildTask";
 import { Board } from "./Board";
 
 type Answer = { status: number; body: string } | "network-error";

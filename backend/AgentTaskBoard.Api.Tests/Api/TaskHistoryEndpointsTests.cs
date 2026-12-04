@@ -1,19 +1,17 @@
 using System.Net;
 using System.Text.Json;
-using AgentTaskBoard.Api.Domain;
+using static AgentTaskBoard.Api.Tests.TestTasks;
 
 namespace AgentTaskBoard.Api.Tests.Api;
 
 public class TaskHistoryEndpointsTests : IDisposable
 {
-    private static readonly DateTime Created = new(2026, 12, 3, 10, 0, 0, DateTimeKind.Utc);
-
     private readonly BoardApiFactory _factory = new();
 
     [Fact]
     public async Task GetHistory_NoDeletedTasks_ReturnsEmptyPage()
     {
-        await _factory.SeedAsync(Task("ATB-1", deletedAt: null));
+        await _factory.SeedAsync(NewTask("ATB-1", deletedAt: null));
 
         var response = await _factory.CreateClient().GetAsync("/api/tasks/history");
 
@@ -27,7 +25,7 @@ public class TaskHistoryEndpointsTests : IDisposable
     [Fact]
     public async Task GetHistory_DeletedTask_ReturnsTaskShapeWithDeletedAt()
     {
-        await _factory.SeedAsync(Task("ATB-3", deletedAt: Created.AddHours(5)));
+        await _factory.SeedAsync(NewTask("ATB-3", deletedAt: Created.AddHours(5)));
 
         using var page = await GetPage("/api/tasks/history");
 
@@ -44,9 +42,9 @@ public class TaskHistoryEndpointsTests : IDisposable
     public async Task GetHistory_TwentyFiveDeleted_PagesNewestDeletedFirstWithoutActiveTasks()
     {
         var deleted = Enumerable.Range(1, 25)
-            .Select(n => Task($"ATB-{n}", deletedAt: Created.AddMinutes(n)))
+            .Select(n => NewTask($"ATB-{n}", deletedAt: Created.AddMinutes(n)))
             .ToArray();
-        await _factory.SeedAsync([.. deleted, Task("ATB-26", deletedAt: null), Task("ATB-27", deletedAt: null)]);
+        await _factory.SeedAsync([.. deleted, NewTask("ATB-26", deletedAt: null), NewTask("ATB-27", deletedAt: null)]);
         var client = _factory.CreateClient();
 
         using var first = await GetPage("/api/tasks/history", client);
@@ -64,7 +62,7 @@ public class TaskHistoryEndpointsTests : IDisposable
     public async Task GetHistory_SameDeletedAtAcrossPageBoundary_OrdersByIdDescendingWithoutRepeats()
     {
         var at = Created.AddHours(1);
-        await _factory.SeedAsync(Task("ATB-1", at), Task("ATB-2", at), Task("ATB-3", at), Task("ATB-4", at));
+        await _factory.SeedAsync(NewTask("ATB-1", at), NewTask("ATB-2", at), NewTask("ATB-3", at), NewTask("ATB-4", at));
         var client = _factory.CreateClient();
 
         using var first = await GetPage("/api/tasks/history?limit=3", client);
@@ -77,7 +75,7 @@ public class TaskHistoryEndpointsTests : IDisposable
     [Fact]
     public async Task GetHistory_ExactlyLimitRows_HasNoNextOffset()
     {
-        await _factory.SeedAsync(Task("ATB-1", Created.AddMinutes(1)), Task("ATB-2", Created.AddMinutes(2)));
+        await _factory.SeedAsync(NewTask("ATB-1", Created.AddMinutes(1)), NewTask("ATB-2", Created.AddMinutes(2)));
 
         using var page = await GetPage("/api/tasks/history?limit=2");
 
@@ -93,7 +91,7 @@ public class TaskHistoryEndpointsTests : IDisposable
     public async Task GetHistory_OutOfRangeQuery_IsClamped(string query, int expectedCount, int expectedNextOffset)
     {
         await _factory.SeedAsync(Enumerable.Range(1, 105)
-            .Select(n => Task($"ATB-{n}", deletedAt: Created.AddMinutes(n)))
+            .Select(n => NewTask($"ATB-{n}", deletedAt: Created.AddMinutes(n)))
             .ToArray());
 
         using var page = await GetPage($"/api/tasks/history?{query}");
@@ -112,16 +110,6 @@ public class TaskHistoryEndpointsTests : IDisposable
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
-
-    private static TaskItem Task(string key, DateTime? deletedAt) => new()
-    {
-        Key = key,
-        Title = $"Task {key}",
-        Description = "History fixture",
-        CreatedAt = Created,
-        UpdatedAt = deletedAt ?? Created,
-        DeletedAt = deletedAt
-    };
 
     private static IEnumerable<string> Keys(int from, int to) =>
         Enumerable.Range(to, from - to + 1).Reverse().Select(n => $"ATB-{n}");

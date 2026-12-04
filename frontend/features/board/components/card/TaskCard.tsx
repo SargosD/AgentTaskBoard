@@ -1,5 +1,5 @@
-import { formatTimestamp } from "../lib/formatTime";
-import { STATUS_LABELS, type TaskItem } from "../types/task";
+import { formatTimestamp } from "../../lib/formatTime";
+import { STATUS_LABELS, type TaskItem } from "../../types/task";
 import { DescriptionText } from "./DescriptionText";
 import { StatusIcon, type StatusIconProps } from "./StatusIcon";
 

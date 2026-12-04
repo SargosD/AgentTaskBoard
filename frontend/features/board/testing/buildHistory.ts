@@ -1,5 +1,5 @@
-import type { HistoryItem, TaskHistoryPage } from "./types/history";
-import { buildTask } from "./testTask";
+import type { HistoryItem, TaskHistoryPage } from "../types/history";
+import { buildTask } from "./buildTask";
 
 export function buildHistoryItem(id: number, overrides: Partial<HistoryItem> = {}): HistoryItem {
   return {

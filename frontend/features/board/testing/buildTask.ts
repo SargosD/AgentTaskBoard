@@ -1,4 +1,4 @@
-import type { TaskItem } from "./types/task";
+import type { TaskItem } from "../types/task";
 
 export function buildTask(overrides: Partial<TaskItem> = {}): TaskItem {
   return {
