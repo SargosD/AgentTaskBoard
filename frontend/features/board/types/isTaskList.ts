@@ -10,11 +10,11 @@ const NULLABLE_TEXT_FIELDS = [
   "branch",
 ] as const satisfies readonly (keyof TaskItem)[];
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isTaskItem(value: unknown): value is TaskItem {
+export function isTaskItem(value: unknown): value is TaskItem {
   if (!isRecord(value)) {
     return false;
   }
