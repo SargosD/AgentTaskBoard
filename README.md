@@ -80,8 +80,11 @@ curl http://localhost:3000/api/tasks
 ## Board
 
 `http://localhost:3000` shows three columns, To Do, In Progress and Done, with one card per
-active task: key, title, description, status and phase, spec and plan gates, a Blocked badge
-with its reason, the next step and the last update time. The page reads `/api/tasks` every
+active task. The header holds the key and icons for the spec and plan gates (approved or
+pending) and for a blocked task; hovering or focusing an icon shows its state and the blocked
+reason. Below come the title and the description, cut at three lines with "Show more" when it
+is longer, then the next step in its own block, and at the bottom the last update time and the
+phase. The page reads `/api/tasks` every
 2 seconds; nothing on it changes the board. While the backend cannot be reached (or answers
 with something that is not a task list), a red banner shows "Board API unreachable since
 HH:mm:ss" and the last cards stay on screen; it disappears with the next good answer.
